@@ -1,0 +1,313 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>آلة حساب احترافية</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0e162a;
+      --accent1:linear-gradient(135deg,#7c3aed,#06b6d4);
+      --glass: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.12);
+      --muted:#9ca3af;
+      --success:#22c55e;
+      --danger:#ef4444;
+      font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(14,165,164,0.06), transparent), var(--bg); color:#e6eef8}
+    .wrap{max-width:980px;margin:28px auto;padding:24px}header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;background:var(--accent1);display:grid;place-items:center;font-weight:700;box-shadow:0 6px 20px rgba(14,165,164,0.08)}
+h1{font-size:20px;margin:0}
+p.lead{margin:0;color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+
+/* left */
+.controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+input[type=number], input[type=text]{
+  appearance:none;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1.5px solid var(--border);
+  background:rgba(0,0,0,0.25);
+  color:inherit;
+  font-size:15px;
+  outline:none;
+}
+input:focus{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,0.25)}
+.btn{
+  padding:12px 14px;
+  border-radius:12px;
+  border:1.5px solid transparent;
+  background:var(--accent1);
+  cursor:pointer;
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,0.4);
+}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{
+  background:transparent;
+  border:1.5px solid var(--border);
+  color:#e5e7eb;
+}
+
+table{width:100%;border-collapse:collapse;margin-top:8px}
+thead{color:var(--muted);font-size:13px}
+tbody tr{transition:all .18s ease}
+td{padding:10px 8px;vertical-align:middle}
+.item-name{width:40%}
+.item-value{width:28%}
+.actions{width:12%;text-align:center}
+
+.summary{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+.big{font-size:22px;font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+
+.progress{height:10px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#7c3aed,#06b6d4);width:0}
+
+footer.tools{display:flex;gap:8px;margin-top:12px}
+
+/* small */
+@media (max-width:920px){.grid{grid-template-columns:1fr;}.brand{flex:1}}
+@media (max-width:600px){
+  .wrap{padding:14px;margin:0}
+  header{flex-direction:column;align-items:flex-start;gap:10px}
+  .logo{width:48px;height:48px;font-size:14px}
+  h1{font-size:18px}
+  .lead{font-size:12px}
+  .controls{flex-direction:column;align-items:stretch}
+  .controls label{width:100%}
+  .controls input{width:100%}
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{background:rgba(255,255,255,0.02);border-radius:12px;margin-bottom:10px;padding:10px}
+  td{padding:6px 0}
+  td.actions{text-align:right}
+  .summary .big{font-size:20px}
+}.brand{flex:1}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">حاسب</div>
+        <div>
+          <h1>آلة حساب احترافية</h1>
+          <p class="lead">أضف بنود، احسب النقصان تلقائيًا، وحمِّل أو خزِّن النتائج</p>
+        </div>
+      </div>
+      <div style="margin-inline-start:auto;color:var(--muted);font-size:13px">نسخة: احترافية — واحد مود</div>
+    </header><div class="grid">
+  <section class="card" aria-labelledby="main-section">
+    <h2 id="main-section" style="margin:0 0 12px 0">إعداد المشروع</h2>
+    <div class="controls">
+      <label style="display:flex;gap:8px;align-items:center">
+        <span class="muted">القيمة الأصلية</span>
+        <input id="baseValue" type="number" min="0" step="0.01" placeholder="مثال: 10000" />
+      </label>
+      <button id="addItemBtn" class="btn">أضف بند</button>
+      <button id="resetBtn" class="btn ghost">إعادة تعيين</button>
+    </div>
+
+    <div class="list">
+      <table aria-describedby="desc">
+        <thead>
+          <tr><th class="item-name">البند</th><th class="item-value">القيمة</th><th class="muted">النسبة</th><th class="actions">حذف</th></tr>
+        </thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button id="exportCSV" class="btn ghost">تصدير CSV</button>
+      <button id="saveLocal" class="btn">حفظ محلي</button>
+      <button id="loadLocal" class="btn ghost">تحميل آخر حفظ</button>
+    </div>
+
+  </section>
+
+  <aside class="card">
+    <div class="summary">
+      <div class="row">
+        <div>
+          <div class="muted">المجموع الأصلي</div>
+          <div id="displayBase" class="big">0</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="muted">إجمالي البنود</div>
+          <div id="sumItems" class="big">0</div>
+        </div>
+        <div style="text-align:left">
+          <div class="muted">الباقي بعد الخصم</div>
+          <div id="remaining" class="big">0</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="muted">تقدم الاستهلاك</div>
+        <div class="progress" style="margin-top:8px"><div id="bar" class="bar"></div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-direction:column">
+        <div class="muted">تفاصيل سريعة</div>
+        <div id="breakdown" style="font-size:13px;color:var(--muted);max-height:220px;overflow:auto"></div>
+      </div>
+
+      <footer class="tools">
+        <button id="clearItems" class="btn ghost">مسح البنود</button>
+        <button id="copySummary" class="btn">نسخ الملخص</button>
+      </footer>
+    </div>
+  </aside>
+</div>
+
+  </div>  <script>
+    // Helpers
+    const $ = s=>document.querySelector(s);
+    const n = (t, attrs={})=>{const el=document.createElement(t);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el}
+
+    const format = v=>{ if (isNaN(v) || v===Infinity) return '0'; return Number(v).toLocaleString('en-US',{maximumFractionDigits:2}) }
+
+    // state
+    let itemsState = []
+    const baseInput = $('#baseValue')
+    const itemsTbody = $('#items')
+    const displayBase = $('#displayBase')
+    const sumItemsEl = $('#sumItems')
+    const remainingEl = $('#remaining')
+    const bar = $('#bar')
+    const breakdown = $('#breakdown')
+
+    // init
+    function createRow(item={id:Date.now()+Math.random(),name:'',value:0}){
+      // احفظ القيم الحالية قبل الإضافة
+      const rows = itemsTbody.querySelectorAll('tr')
+      rows.forEach((tr,idx)=>{
+        const nameInput = tr.querySelector('input[type=text]')
+        const valInput  = tr.querySelector('input[type=number]')
+        if(itemsState[idx]){
+          itemsState[idx].name  = nameInput.value
+          itemsState[idx].value = Number(valInput.value)||0
+        }
+      })
+      itemsState.push(item)
+      renderItems()
+    }
+
+    function renderItems(){
+      itemsTbody.innerHTML=''
+      itemsState.forEach(it=>{
+        const tr = n('tr')
+        const tdName = n('td')
+        const nameInput = n('input'); nameInput.type='text'; nameInput.value=it.name; nameInput.className=''; nameInput.oninput = e=>{it.name=e.target.value; update()}
+        tdName.appendChild(nameInput)
+
+        const tdVal = n('td')
+        const valInput = n('input'); valInput.type='number'; valInput.min='0'; valInput.step='0.01'; valInput.value=it.value; valInput.oninput = e=>{it.value = Number(e.target.value)||0; update()}
+        tdVal.appendChild(valInput)
+
+        const tdPct = n('td'); tdPct.className='muted'
+        const pct = document.createElement('div'); pct.textContent='0%'; tdPct.appendChild(pct)
+
+        const tdAct = n('td'); tdAct.style.textAlign='center'
+        const del = n('button'); del.textContent='حذف'; del.className='btn ghost'; del.onclick=()=>{ itemsState = itemsState.filter(x=>x.id!==it.id); renderItems(); update(); }
+        tdAct.appendChild(del)
+
+        tr.appendChild(tdName); tr.appendChild(tdVal); tr.appendChild(tdPct); tr.appendChild(tdAct)
+        itemsTbody.appendChild(tr)
+      })
+      update()
+    }
+
+    function update(){
+      const base = Number(baseInput.value) || 0
+      displayBase.textContent = format(base)
+      const sumItems = itemsState.reduce((s,i)=>s+Number(i.value||0),0)
+      sumItemsEl.textContent = format(sumItems)
+      const remaining = base - sumItems
+      remainingEl.textContent = format(remaining<0?0:remaining)
+
+      // progress
+      const pct = base>0 ? Math.min(100, (sumItems/base)*100) : 0
+      bar.style.width = pct+'%'
+
+      // breakdown
+      breakdown.innerHTML=''
+      itemsState.forEach(i=>{
+        const row = document.createElement('div');
+        const p = base>0 ? ((i.value/base)*100).toFixed(2) : '0.00'
+        row.textContent = `${i.name || 'بدون اسم'} — ${format(i.value)}  —  ${p}%`
+        breakdown.appendChild(row)
+      })
+
+      // update table percents
+      const pctCells = itemsTbody.querySelectorAll('td.muted')
+      itemsState.forEach((it,idx)=>{
+        const pctCell = pctCells[idx]
+        if(pctCell) pctCell.textContent = base>0 ? ((it.value/base)*100).toFixed(2)+'%' : '0%'
+      })
+    }
+
+    // buttons
+    $('#addItemBtn').onclick = ()=>{ createRow() ; // focus last
+      requestAnimationFrame(()=>{ const last = itemsTbody.querySelector('input[type=text]:last-child') ; if(last) last.focus() }) }
+    $('#resetBtn').onclick = ()=>{ if(confirm('مسح القيمة والبنود؟')){ baseInput.value=''; itemsState=[]; renderItems(); update() } }
+
+    $('#clearItems').onclick = ()=>{ if(confirm('حذف جميع البنود؟')){ itemsState=[]; renderItems(); update() } }
+
+    function autoSave(){ const payload={base:Number(baseInput.value)||0,items:itemsState}; localStorage.setItem('proCalc_v2', JSON.stringify(payload)) }
+
+    // save/load
+    $('#saveLocal').onclick = ()=>{ const payload={base: Number(baseInput.value)||0,items:itemsState}; localStorage.setItem('proCalc_v1', JSON.stringify(payload)); alert('تم الحفظ محليًا') }
+    $('#loadLocal').onclick = ()=>{ const raw = localStorage.getItem('proCalc_v1'); if(!raw){ alert('لايوجد حفظ سابق') ; return } const data=JSON.parse(raw); baseInput.value=data.base||0; itemsState = data.items||[]; renderItems(); update(); alert('تم التحميل') }
+
+    // export CSV
+    $('#exportCSV').onclick = ()=>{
+      const base = Number(baseInput.value)||0
+      let csv = `البند,القيمة,النسبة\n`
+      itemsState.forEach(i=>{
+        const pct = base>0 ? ((i.value/base)*100).toFixed(2) + '%' : '0%'
+        csv += `${escapeCsv(i.name)},${i.value},${pct}\n`
+      })
+      csv += `المجموع الأصلي,${base},\nإجمالي البنود,${itemsState.reduce((s,i)=>s+Number(i.value||0),0)},\nالباقي,${base - itemsState.reduce((s,i)=>s+Number(i.value||0),0)},\n`
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a'); a.href=url; a.download='calc-export.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
+    }
+
+    function escapeCsv(s){ if(s==null) return ''; return '"'+String(s).replace(/"/g,'""')+'"' }
+
+    // copy summary
+    $('#copySummary').onclick = async ()=>{
+      const base = Number(baseInput.value)||0
+      let text = `المجموع الأصلي: ${format(base)}\n`;
+      itemsState.forEach(i=> text += `${i.name} — ${format(i.value)}\n`)
+      text += `المتبقي: ${format(base - itemsState.reduce((s,i)=>s+Number(i.value||0),0))}`
+      try{ await navigator.clipboard.writeText(text); alert('تم نسخ الملخص') }catch(e){ prompt('انسخ الملخص يدويًا', text) }
+    }
+
+    // keyboard: Enter on base -> add item
+    baseInput.addEventListener('keydown', e=>{ if(e.key==='Enter'){ createRow(); e.preventDefault() } })
+
+    // no default data
+    itemsState = []
+    baseInput.value = ''
+    renderItems()
+    update()
+
+  </script></body>
+</html>
